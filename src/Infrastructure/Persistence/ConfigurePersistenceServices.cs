@@ -21,5 +21,6 @@ public static class ConfigurePersistenceServices
                 builder => builder.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName))
             .UseSnakeCaseNamingConvention()
             .ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.ManyServiceProvidersCreatedWarning)));
+        services.AddScoped<ApplicationDbContextInitialiser>();
     }
 }
