@@ -29,7 +29,6 @@ public class GenreRepository(ApplicationDbContext context) : IGenreRepository, I
     public async Task<IReadOnlyList<Genre>> GetByIds(IReadOnlyList<GenreId> ids, CancellationToken cancellationToken)
     {
         return await context.Genres
-            .AsNoTracking()
             .Where(x => ids.Contains(x.Id))
             .ToListAsync(cancellationToken);
     }

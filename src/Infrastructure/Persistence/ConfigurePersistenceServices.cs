@@ -34,5 +34,9 @@ public static class ConfigurePersistenceServices
         services.AddScoped<GenreRepository>();
         services.AddScoped<IGenreRepository>(provider => provider.GetRequiredService<GenreRepository>());
         services.AddScoped<IGenreQueries>(provider => provider.GetRequiredService<GenreRepository>());
+        services.AddScoped<GameRepository>();
+        services.AddScoped<IGameRepository>(provider => provider.GetRequiredService<GameRepository>());
+        services.AddScoped<IGameQueries>(provider => provider.GetRequiredService<GameRepository>());
+        services.AddScoped<IGameGenreRepository, GameGenreRepository>();
     }
 }

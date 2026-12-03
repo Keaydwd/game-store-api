@@ -1,0 +1,43 @@
+﻿using Api.Dtos;
+using Api.Modules.Errors;
+using Application.Common.Interfaces.Queries;
+using Application.Games.Commands;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Api.Controllers;
+
+[Route("games")]
+[ApiController]
+public class GamesController(
+    ISender sender,
+    IGameQueries gameQueries) : ControllerBase
+{
+    [HttpGet]
+    public async Task<ActionResult<IReadOnlyList<GameDto>>> GetGames(CancellationToken cancellationToken)
+    {
+        var games = await gameQueries.GetAll(cancellationToken);
+
+        return games.Select(GameDto.FromDomainModel).ToList();
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<GameDto>> CreateGame(
+        [FromBody] CreateGameDto request,
+        CancellationToken cancellationToken)
+    {
+        var input = new CreateGameCommand
+        {
+            Title = request.Title,
+            Description = request.Description,
+            GenreIds = request.GenreIds,
+            Details = request.Details?.ToDomainModel()
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<GameDto>>(
+            g => GameDto.FromDomainModel(g),
+            e => e.ToObjectResult());
+    }
+}
