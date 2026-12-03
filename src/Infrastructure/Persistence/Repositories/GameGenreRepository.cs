@@ -10,4 +10,10 @@ public class GameGenreRepository(ApplicationDbContext context) : IGameGenreRepos
         await context.GameGenres.AddRangeAsync(gameGenres, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
     }
+    
+    public async Task RemoveRange(IReadOnlyList<GameGenre> gameGenres, CancellationToken cancellationToken)
+    {
+        context.GameGenres.RemoveRange(gameGenres);
+        await context.SaveChangesAsync(cancellationToken);
+    }
 }

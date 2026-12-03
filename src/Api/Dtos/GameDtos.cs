@@ -39,3 +39,10 @@ public record CreateGameDto(
     string Description,
     List<Guid> GenreIds,
     GameDetailsDto? Details);
+
+public record UpdateGameDto(
+    Guid Id,
+    string Title,
+    string Description,
+    List<Guid> GenreIds,
+    GameDetailsDto? Details);

@@ -40,4 +40,42 @@ public class GamesController(
             g => GameDto.FromDomainModel(g),
             e => e.ToObjectResult());
     }
+    
+    [HttpPut]
+    public async Task<ActionResult<GameDto>> UpdateGame(
+        [FromBody] UpdateGameDto request,
+        CancellationToken cancellationToken)
+    {
+        var input = new UpdateGameCommand
+        {
+            GameId = request.Id,
+            Title = request.Title,
+            Description = request.Description,
+            GenreIds = request.GenreIds,
+            Details = request.Details?.ToDomainModel()
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<GameDto>>(
+            g => GameDto.FromDomainModel(g),
+            e => e.ToObjectResult());
+    }
+
+    [HttpDelete("{gameId:guid}")]
+    public async Task<ActionResult> DeleteGame(
+        [FromRoute] Guid gameId,
+        CancellationToken cancellationToken)
+    {
+        var input = new DeleteGameCommand
+        {
+            GameId = gameId
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult>(
+            _ => NoContent(),
+            e => e.ToObjectResult());
+    }
 }

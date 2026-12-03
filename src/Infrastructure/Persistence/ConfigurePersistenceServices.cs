@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Application.Common.Interfaces;
 using Npgsql;
 
 namespace Infrastructure.Persistence;
@@ -25,6 +26,7 @@ public static class ConfigurePersistenceServices
             .UseSnakeCaseNamingConvention()
             .ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.ManyServiceProvidersCreatedWarning)));
 
+        services.AddScoped<ITransactionManager, TransactionManager>();
         services.AddScoped<ApplicationDbContextInitialiser>();
         services.AddRepositories();
     }
