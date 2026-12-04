@@ -78,4 +78,27 @@ public class GamesController(
             _ => NoContent(),
             e => e.ToObjectResult());
     }
+    
+    [HttpPost("{gameId:guid}/images")]
+    [Consumes("multipart/form-data")]
+    public async Task<ActionResult<GameImageDto>> UploadImage(
+        [FromRoute] Guid gameId,
+        IFormFile file,
+        CancellationToken cancellationToken)
+    {
+        await using var stream = file.OpenReadStream();
+
+        var input = new UploadGameImageCommand
+        {
+            GameId = gameId,
+            OriginalName = file.FileName,
+            FileStream = stream
+        };
+
+        var result = await sender.Send(input, cancellationToken);
+
+        return result.Match<ActionResult<GameImageDto>>(
+            i => GameImageDto.FromDomainModel(i),
+            e => e.ToObjectResult());
+    }
 }

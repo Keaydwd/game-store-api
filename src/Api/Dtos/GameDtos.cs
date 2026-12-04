@@ -46,3 +46,9 @@ public record UpdateGameDto(
     string Description,
     List<Guid> GenreIds,
     GameDetailsDto? Details);
+    
+public record GameImageDto(Guid Id, Guid GameId, string OriginalName, string FilePath)
+{
+    public static GameImageDto FromDomainModel(GameImage image)
+        => new(image.Id.Value, image.GameId.Value, image.OriginalName, image.FilePath);
+}

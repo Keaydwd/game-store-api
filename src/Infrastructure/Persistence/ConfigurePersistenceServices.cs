@@ -27,6 +27,7 @@ public static class ConfigurePersistenceServices
             .ConfigureWarnings(warnings => warnings.Ignore(CoreEventId.ManyServiceProvidersCreatedWarning)));
 
         services.AddScoped<ITransactionManager, TransactionManager>();
+        services.AddScoped<IGameImageRepository, GameImageRepository>();
         services.AddScoped<ApplicationDbContextInitialiser>();
         services.AddRepositories();
     }
