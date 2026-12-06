@@ -90,12 +90,9 @@ public class UpdateGameCommandHandler(
         var genres = await genreRepository.GetByIds(genreIds, cancellationToken);
         var missingGenreIds = genreIds.Except(genres.Select(x => x.Id)).ToList();
 
-        if (missingGenreIds.Count > 0)
-        {
-            return new GameGenresNotFoundException(gameId, missingGenreIds);
-        }
-
-        return genreIds;
+        return missingGenreIds.Count == 0
+            ? Prelude.Right<GameException, List<GenreId>>(genreIds)
+            : Prelude.Left<GameException, List<GenreId>>(new GameGenresNotFoundException(gameId, missingGenreIds));
     }
 
     private async Task<Either<GameException, Game>> UpdateEntity(
